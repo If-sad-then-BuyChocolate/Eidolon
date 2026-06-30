@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: eidolon-postgres
+    environment:
+      POSTGRES_USER: eidolon
+      POSTGRES_PASSWORD: eidolon
+      POSTGRES_DB: eidolon_test
+    ports:
+      - "5432:5432"
+    command:
+      - "postgres"
+      - "-c"
+      - "wal_level=logical"          # required for CDC / logical replication
+      - "-c"
+      - "max_replication_slots=10"
+      - "-c"
+      - "max_wal_senders=10"
+    volumes:
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eidolon -d eidolon_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 5

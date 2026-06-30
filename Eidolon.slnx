@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Eidolon.Core/Eidolon.Core.csproj" />
+  <Project Path="Eidolon.TestApp/Eidolon.TestApp.csproj" />
+  <Project Path="Eidolon.Tests/Eidolon.Tests.csproj" />
+</Solution>
